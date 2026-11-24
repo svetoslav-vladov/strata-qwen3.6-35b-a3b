@@ -2,19 +2,19 @@
  "exe": "/opt/strata/terminal/engine/strata",
  "args": [
   "--native",
-  "/models/models/qwen36-UD-Q4_K_XL/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+  "/models/models/${MODEL_NAME}/${GGUF_FILE}",
   "--max-context",
-  "65536",
+  "${CONTEXT}",
   "--prefill",
   "auto",
   "--mtp",
-  "2"
+  "${MTP}"
  ],
  "cwd": "/opt/strata/terminal",
- "tokenizer": "/models/packs/qwen36-ud-q4_k_xl/tokenizer",
- "model_name": "qwen3.6-35b-a3b-ud-q4_k_xl",
- "arch": "qwen35moe",
- "log": "/opt/strata/terminal/strata-qwen36-ud-q4_k_xl.log",
+ "tokenizer": "/models/packs/${PACK}/tokenizer",
+ "model_name": "${SERVED_NAME}",
+ "arch": "${ARCH}",
+ "log": "/opt/strata/terminal/strata-${MODEL_NAME}.log",
  "lib_dirs": [
   "/opt/strata/terminal/.venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib",
   "/opt/strata/terminal/.venv/lib/python3.12/site-packages/_rocm_sdk_libraries_gfx103X_all/lib"
@@ -27,18 +27,18 @@
  "open_browser": false,
  "args_written": [
   "--native",
-  "/models/models/qwen36-UD-Q4_K_XL/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+  "/models/models/${MODEL_NAME}/${GGUF_FILE}",
   "--max-context",
-  "65536",
+  "${CONTEXT}",
   "--prefill",
   "auto",
   "--mtp",
-  "2"
+  "${MTP}"
  ],
  "user_args": [
   "--max-context",
-  "61440",
+  "${CONTEXT}",
   "--kv",
-  "fp8"
+  "${KV_TYPE}"
  ]
 }

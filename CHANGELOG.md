@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 - 2026-11-24
+
+### Changed
+- New host model layout: the original GGUF folder `${MODELS_DIR}/${MODEL}` (`/mnt/SmallSSD/ai-models/llms/strata/qwen36-UD-Q4_K_XL`) is mounted read-only at `/models/models/${MODEL_NAME}`. `${DATA_DIR}` (default `./data`, gitignored) is mounted read-write at `/models` for engine-generated files (`packs/`).
+- All model values come from `.env` (tracked template `.env.example`): `MODELS_DIR`, `MODEL`, `MODEL_NAME`, `GGUF_FILE`, `PACK`, `SERVED_NAME`, `DATA_DIR`, `PORT`, `CONTEXT`, `KV_TYPE`, `ARCH`, `MTP`. The port in compose is `${PORT}`.
+- `config/qwen36-run.json` is now the template `config/run.json.template`; at container start it is rendered from the environment to `/state/run.json`, which the server uses.
+
+### Migration
+- Move `packs/` from the old StrataEngine models folder (`/mnt/SmallSSD/webdockers/StrataEngine/strata-35B/models/packs`) into `./data/packs`.
+
 ## 0.2.0 - 2026-11-24
 
 ### Changed

@@ -12,7 +12,7 @@ services:
     restart: unless-stopped
 
     ports:
-      - "11007:8080"
+      - "${PORT}:8080"
 
     devices:
       - /dev/kfd:/dev/kfd
@@ -31,25 +31,38 @@ services:
     stop_grace_period: 2m
 
     volumes:
-      - ${MODELS_DIR:-./models}:/models
+      - ${DATA_DIR:-./data}:/models
+      - ${MODELS_DIR}/${MODEL}:/models/models/${MODEL_NAME}:ro
       - ./state:/state
       - ./state/venv:/opt/strata/terminal/.venv
       - ./state/engine:/opt/strata/terminal/engine
       - ./config:/config
+
+    environment:
+      MODEL_NAME: ${MODEL_NAME}
+      GGUF_FILE: ${GGUF_FILE}
+      PACK: ${PACK}
+      SERVED_NAME: ${SERVED_NAME}
+      CONTEXT: ${CONTEXT}
+      KV_TYPE: ${KV_TYPE}
+      ARCH: ${ARCH}
+      MTP: ${MTP}
 
     working_dir: /opt/strata/terminal
 
     entrypoint:
       - /usr/bin/tini
       - --
-      - /opt/strata/terminal/.venv/bin/python
-      - serve/server.py
+      - /bin/sh
+      - -c
+      - /opt/strata/terminal/.venv/bin/python -c "import os,string;open('/state/run.json','w').write(string.Template(open('/config/run.json.template').read()).substitute(os.environ))" && exec /opt/strata/terminal/.venv/bin/python serve/server.py "$$@"
+      - sh
 
     command:
       - --engine
       - strata
       - --config
-      - /config/qwen36-run.json
+      - /state/run.json
       - --host
       - 0.0.0.0
       - --port
