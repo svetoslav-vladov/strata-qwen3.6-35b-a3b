@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 - 2026-11-24
+
+### Changed
+- 60K context (`--max-context 61440`) with fp8 KV cache (`--kv fp8`). Setup drops `--kv` for qwen36, so fp32 KV only fit 17,408 tokens on the RX 6600 (64K needed 2.93 GiB, 0.85 GiB free); fp8 needs a quarter and fits up to 62,464.
+- The container starts Strata's server directly (`serve/server.py`) with the tracked run config `config/qwen36-run.json` (setup's config plus `user_args`), instead of running setup on every start, which rewrote the config without `--kv`.
+- Setup is a one-off now (fresh `state/`, upgrades): `docker compose run --rm -w /opt/strata/terminal --entrypoint ./setup.sh strata --yes --setup --backend hip --gpu 0 --family qwen36 --model UD-Q4_K_XL --context 16384 --vision no --data-dir /models --host 0.0.0.0 --port 8080 --no-browser`, then Ctrl+C once it serves.
+
+### Tested
+- RX 6600: fp8 KV works on HIP; 26.7 tok/s decode, 35.9 tok/s prompt on a short request, MTP 31 of 38 drafts accepted.
+
 ## 0.1.0 - 2026-11-24
 
 ### Added

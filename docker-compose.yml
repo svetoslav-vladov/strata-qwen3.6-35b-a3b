@@ -35,29 +35,25 @@ services:
       - ./state:/state
       - ./state/venv:/opt/strata/terminal/.venv
       - ./state/engine:/opt/strata/terminal/engine
+      - ./config:/config
+
+    working_dir: /opt/strata/terminal
+
+    entrypoint:
+      - /usr/bin/tini
+      - --
+      - /opt/strata/terminal/.venv/bin/python
+      - serve/server.py
 
     command:
-      - --yes
-      - --setup
-      - --backend
-      - hip
-      - --gpu
-      - "0"
-      - --family
-      - qwen36
-      - --model
-      - UD-Q4_K_XL
-      - --context
-      - "65536"
-      - --vision
-      - "no"
-      - --data-dir
-      - /models
+      - --engine
+      - strata
+      - --config
+      - /config/qwen36-run.json
       - --host
       - 0.0.0.0
       - --port
       - "8080"
-      - --no-browser
 
     networks:
       - strata-35b-net
