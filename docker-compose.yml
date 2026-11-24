@@ -1,0 +1,67 @@
+services:
+  strata:
+    build:
+      context: .
+      args:
+        STRATA_REF: v0.2.20
+
+    image: strata:0.2.20-rx6600
+
+    container_name: strata-qwen3.6-35b-a3b
+
+    restart: unless-stopped
+
+    ports:
+      - "11007:8080"
+
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+
+    group_add:
+      - video
+
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+
+    shm_size: "8gb"
+
+    stop_grace_period: 2m
+
+    volumes:
+      - ${MODELS_DIR:-./models}:/models
+      - ./state:/state
+      - ./state/venv:/opt/strata/terminal/.venv
+      - ./state/engine:/opt/strata/terminal/engine
+
+    command:
+      - --yes
+      - --setup
+      - --backend
+      - hip
+      - --gpu
+      - "0"
+      - --family
+      - qwen36
+      - --model
+      - UD-Q4_K_XL
+      - --context
+      - "65536"
+      - --vision
+      - "no"
+      - --data-dir
+      - /models
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --no-browser
+
+    networks:
+      - strata-35b-net
+
+networks:
+  strata-35b-net:
+    driver: bridge
