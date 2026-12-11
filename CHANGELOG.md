@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 - 2026-12-11
+
+### Added
+- `README.md`: target hardware (RX 6600 / gfx1032), requirements, model file layout, one-off setup and run steps, `.env` settings and performance numbers.
+
 ## 0.3.0 - 2026-11-24
 
 ### Changed
